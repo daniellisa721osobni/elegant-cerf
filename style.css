@@ -1,0 +1,157 @@
+:root {
+  --primary: #007bff;
+  --secondary: #6c757d;
+  --dark: #1a1a1a;
+  --light: #ffffff;
+  --bg: #f4f7f6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Inter", -apple-system, sans-serif;
+  line-height: 1.6;
+  color: var(--dark);
+  background: var(--bg);
+}
+
+/* Navigace */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 10%;
+  background: var(--light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.logo span {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+.nav-links li {
+  margin-left: 30px;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+  transition: 0.3s;
+}
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+/* Burger Menu */
+.burger {
+  display: none;
+  cursor: pointer;
+}
+.line {
+  width: 25px;
+  height: 3px;
+  background: var(--dark);
+  margin: 5px;
+  transition: 0.3s;
+}
+
+/* Hero */
+.hero {
+  height: 70vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.highlight {
+  color: var(--primary);
+}
+.cta-btn {
+  margin-top: 25px;
+  padding: 15px 35px;
+  font-size: 18px;
+  background: var(--primary);
+  border: none;
+  color: white;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.cta-btn:hover {
+  background: #0056b3;
+  transform: scale(1.05);
+}
+
+/* Služby */
+.services {
+  padding: 80px 10%;
+  text-align: center;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  transition: 0.4s;
+}
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+.icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+/* Responzivita pro Mobily */
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    right: 0;
+    top: 70px;
+    height: 92vh;
+    background: var(--light);
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    transform: translateX(100%);
+    transition: 0.5s ease-in;
+  }
+  .nav-links.nav-active {
+    transform: translateX(0%);
+  }
+  .nav-links li {
+    margin: 25px 0;
+  }
+  .burger {
+    display: block;
+  }
+}
